@@ -20,22 +20,22 @@ class LoginController extends Controller
             'username' => 'required',
             'password' => 'required',
         ]);
-    
+
         $username = $request->username;
         $password = $request->password;
-        
+
         // Coba login dengan username atau email
         $credentials = [
             'password' => $password
         ];
-        
+
         // Jika input mengandung @, anggap sebagai email
         if (strpos($username, '@') !== false) {
             $credentials['email'] = $username;
         } else {
             $credentials['username'] = $username;
         }
-    
+
         if (Auth::attempt($credentials)) {
             $user = Auth::user();
             if ($user->role == 'superadmin') {
@@ -43,14 +43,14 @@ class LoginController extends Controller
                 return redirect()->route('dashboard-superadmin');
             } else if ($user->role == 'user') {
                 Alert::success('Login Mantap!', 'Halo bro, selamat datang lagi di Linkskuy!');
-                return redirect()->route('index');
+                return redirect('/pubg-mobile-global-topup');
             } else {
                 Auth::logout();
                 Alert::error('Login Failed', 'Kamu gak punya akses ke area ini, bro!');
-                return redirect('/login');
+                return redirect('/xxx070503loginxxx');
             }
         }
-    
+
         Alert::error('Login Failed', 'Username atau password kamu salah, bro!');
         return back();
     }
@@ -61,6 +61,6 @@ class LoginController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
         Alert::success('Yah, cabut dulu ya?', 'Logout sukses, jangan lupa balik lagi bro!');
-        return redirect('/');
+        return redirect('/pubg-mobile-global-topup');
     }
 }
