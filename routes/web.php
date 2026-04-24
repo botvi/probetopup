@@ -50,7 +50,7 @@ Route::get('/', function () {
 
 Route::get('/run-superadmin', function () {
     Artisan::call('db:seed', [
-        '--class' => 'SuperAdminSeeder'
+        '--class' => 'SuperadminSeeder'
     ]);
 
     return "SuperAdminSeeder has been create successfully!";
